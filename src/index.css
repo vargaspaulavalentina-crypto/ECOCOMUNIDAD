@@ -2,13 +2,13 @@
 
 @theme {
   --color-lime-canopy: #d7eb80;
-  --color-ink-black: #333333;
+  --color-ink-black: #14261c;
   --color-paper-white: #ffffff;
-  --color-warm-mist: #f8f8f6;
-  --color-linen-cream: #f0f0eb;
-  --color-stone-gray: #6c6c6c;
-  --color-ash-border: #bebeb9;
-  --color-silver-surface: #b6b6b6;
+  --color-warm-mist: #f3f7f2;
+  --color-linen-cream: #e6efe4;
+  --color-stone-gray: #4b6355;
+  --color-ash-border: #c5d6c3;
+  --color-silver-surface: #9db59c;
 
   --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -16,26 +16,26 @@
   --radius-cards: 20px;
   --radius-full: 9999px;
 
-  --shadow-xl: rgba(0, 0, 0, 0.2) 0px 11px 33px 0px;
+  --shadow-xl: rgba(7, 21, 13, 0.22) 0px 11px 33px 0px;
 }
 
 :root {
   --color-lime-canopy: #d7eb80;
-  --color-ink-black: #333333;
+  --color-ink-black: #14261c;
   --color-paper-white: #ffffff;
-  --color-warm-mist: #f8f8f6;
-  --color-linen-cream: #f0f0eb;
-  --color-stone-gray: #6c6c6c;
-  --color-ash-border: #bebeb9;
-  --color-silver-surface: #b6b6b6;
+  --color-warm-mist: #f3f7f2;
+  --color-linen-cream: #e6efe4;
+  --color-stone-gray: #4b6355;
+  --color-ash-border: #c5d6c3;
+  --color-silver-surface: #9db59c;
 
-  --shadow-xl: rgba(0, 0, 0, 0.2) 0px 11px 33px 0px;
+  --shadow-xl: rgba(7, 21, 13, 0.22) 0px 11px 33px 0px;
 }
 
 @layer base {
   body {
-    background-color: #ffffff;
-    color: #333333;
+    background-color: #f3f7f2;
+    color: #14261c;
     font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     letter-spacing: 0.006em;
   }
@@ -78,8 +78,8 @@
 /* Outlined Ghost Button */
 .btn-pill-ghost {
   background-color: transparent;
-  color: #333333;
-  border: 1px solid #333333;
+  color: #143622;
+  border: 1px solid #1c4a2e;
   border-radius: 9999px;
   padding: 11px 22px;
   font-size: 14px;
@@ -92,7 +92,7 @@
 }
 
 .btn-pill-ghost:hover {
-  background-color: #f8f8f6;
+  background-color: #e6efe4;
   transform: translateY(-1px);
 }
 
@@ -100,9 +100,9 @@
   transform: translateY(0);
 }
 
-/* Secondary Dark Button (used sparingly for administrative / high contrast) */
+/* Secondary Dark Button (Deep Forest Emerald) */
 .btn-pill-dark {
-  background-color: #333333;
+  background-color: #143622;
   color: #ffffff;
   border-radius: 9999px;
   padding: 11px 22px;
@@ -117,7 +117,7 @@
 }
 
 .btn-pill-dark:hover {
-  background-color: #1f1f1f;
+  background-color: #0d2617;
   transform: translateY(-1px);
 }
 
@@ -125,20 +125,21 @@
   transform: translateY(0);
 }
 
-/* Card Surfaces (Ecosia 20px softness, stepped neutral surfaces, no drop shadows) */
+/* Card Surfaces (Botanical Sage & Ecological Palette) */
 .card-ecosia {
-  background-color: #f8f8f6;
+  background-color: #eaf2e8;
   border-radius: 20px;
+  border: 1px solid #d5e5d2;
 }
 
 .card-white {
   background-color: #ffffff;
   border-radius: 20px;
-  border: 1px solid #f0f0eb;
+  border: 1px solid #dce8da;
 }
 
 .card-linen {
-  background-color: #f0f0eb;
+  background-color: #e1ece0;
   border-radius: 20px;
 }
 

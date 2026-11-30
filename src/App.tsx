@@ -250,7 +250,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#333333] flex flex-col font-sans selection:bg-[#d7eb80] selection:text-[#333333]">
+    <div className="min-h-screen bg-[#f3f7f2] text-[#14261c] flex flex-col font-sans selection:bg-[#d7eb80] selection:text-[#14261c]">
       {/* Offline simulation & synchronization bar */}
       <OfflineIndicator
         isOffline={isOffline}
@@ -399,18 +399,18 @@ export default function App() {
         )}
       </main>
 
-      {/* Ecosia Minimal Editorial Footer */}
-      <footer className="border-t border-[#f0f0eb] bg-[#ffffff] py-12 mt-auto">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#6c6c6c]">
+      {/* Ecological Forest Footer */}
+      <footer className="border-t border-emerald-500/20 bg-[#07150d] py-10 mt-auto">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-white/70">
           <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#d7eb80] ring-2 ring-[#333333]" />
-            <span className="font-bold tracking-wider text-[#333333] uppercase">ECOCOMMUNITY</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#d7eb80] ring-2 ring-emerald-400/50" />
+            <span className="font-bold tracking-wider text-white uppercase">ECOCOMMUNITY</span>
             <span>· Plataforma de Economía Circular con Roles Privados</span>
           </div>
           <div className="flex items-center gap-5">
             {currentUser ? (
               <>
-                <span>Sesión activa: <strong className="text-[#333333]">{currentUser.nombre}</strong> ({currentUser.rol})</span>
+                <span>Sesión activa: <strong className="text-[#d7eb80]">{currentUser.nombre}</strong> ({currentUser.rol})</span>
                 <button
                   onClick={() => setRoleModalOpen(true)}
                   className="font-semibold text-[#333333] hover:underline"
