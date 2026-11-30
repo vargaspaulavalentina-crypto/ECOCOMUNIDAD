@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { UserRole, UserProfile } from '../types';
-import { X, Lock, Mail, User, Shield, Truck, Building2, Award, Check, Sparkles } from 'lucide-react';
+import { X, Lock, Mail, User, Shield, Truck, Building2, Award, Check, Sparkles, Eye, EyeOff, Leaf, ArrowLeft } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -22,6 +22,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [selectedRole, setSelectedRole] = useState<UserRole>('ciudadano');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
 
   if (!isOpen) return null;
 
@@ -159,31 +161,222 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     },
   ];
 
-  return (
-    <div
-      className={
-        asPage
-          ? 'min-h-[75vh] flex flex-col items-center justify-center py-6'
-          : 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm animate-in fade-in duration-200'
-      }
-    >
-      {asPage && (
-        <div className="w-full max-w-lg mb-4 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f0f0eb] hover:bg-[#e2e2da] text-xs font-semibold text-[#333333] transition-colors cursor-pointer"
-          >
-            <span>← Volver a la página de inicio</span>
-          </button>
-          <span className="text-xs font-mono text-[#6c6c6c]">Página 2 · Acceso a la App</span>
+  if (asPage) {
+    return (
+      <div className="flex-1 w-full min-h-[calc(100vh-80px)] grid grid-cols-1 lg:grid-cols-12 bg-[#ffffff]">
+        {/* Columna Izquierda: Fotografía real de reciclaje a pantalla completa */}
+        <div className="hidden lg:block lg:col-span-6 relative overflow-hidden bg-[#07150d]">
+          <img
+            src="/images/clean_point_center_1794427468143.jpg"
+            alt="Centro de reciclaje y economía circular EcoCommunity"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050b07]/75 via-transparent to-[#050b07]/25" />
+          <div className="absolute bottom-8 left-8 right-8 text-white space-y-2">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#07150d]/80 border border-emerald-400/30 text-[11px] font-mono text-[#d7eb80] uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#d7eb80]" />
+              Trazabilidad ESG & Geofencing
+            </span>
+            <p className="text-lg font-semibold text-white/95 max-w-md">
+              Conectamos ciudadanos, recicladores y centros de acopio en una red verificable.
+            </p>
+          </div>
         </div>
-      )}
-      <div
-        className={`relative w-full max-w-lg bg-[#ffffff] rounded-[20px] overflow-hidden text-[#333333] border border-[#f0f0eb] shadow-2xl flex flex-col ${
-          asPage ? '' : 'max-h-[92vh]'
-        }`}
-      >
+
+        {/* Columna Derecha: Panel de Acceso limpio */}
+        <div className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-14 lg:px-20 py-8 bg-[#ffffff] text-[#14261c]">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4b6355] hover:text-[#14261c] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Volver a la portada</span>
+            </button>
+            <div className="inline-flex rounded-full bg-[#f3f7f2] p-1 border border-[#dce8da]">
+              <button
+                type="button"
+                onClick={() => { setTab('login'); setError(null); }}
+                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  tab === 'login' ? 'bg-[#0c2b1e] text-white' : 'text-[#4b6355]'
+                }`}
+              >
+                Iniciar Sesión
+              </button>
+              <button
+                type="button"
+                onClick={() => { setTab('register'); setError(null); }}
+                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  tab === 'register' ? 'bg-[#0c2b1e] text-white' : 'text-[#4b6355]'
+                }`}
+              >
+                Crear Cuenta
+              </button>
+            </div>
+          </div>
+
+          <div className="w-full max-w-md mx-auto my-auto py-8 space-y-6">
+            {/* Logo institucional */}
+            <div className="flex flex-col items-center text-center space-y-1">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[#eaf2e8] border border-[#c5d6c3] flex items-center justify-center">
+                  <Leaf className="w-5 h-5 text-[#2d8c3a]" />
+                </div>
+                <div className="text-left">
+                  <span className="text-xl font-extrabold tracking-tight text-[#14261c] block leading-none">
+                    eco<span className="text-[#2d8c3a]">community</span>
+                  </span>
+                  <span className="text-[11px] font-medium text-[#4b6355]">
+                    sostenibilidad ambiental
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="text-xs font-bold text-[#14261c] block">
+                {tab === 'login' ? 'Acceso a la Plataforma' : 'Registro de Nuevo Usuario'}
+              </span>
+              <h2 className="text-2xl font-bold text-[#0c2b1e] tracking-tight">
+                {tab === 'login' ? 'Bienvenido a EcoCommunity' : 'Crea tu cuenta en EcoCommunity'}
+              </h2>
+              <p className="text-xs text-[#6c6c6c]">
+                {tab === 'login'
+                  ? 'Por favor, inicia sesión con tu correo electrónico y contraseña.'
+                  : 'Completa tus datos para comenzar a reciclar y ganar Ecocoins.'}
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              {tab === 'register' && (
+                <div>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Nombre completo"
+                    className="w-full px-4 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
+                  />
+                </div>
+              )}
+
+              <div>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Correo electrónico"
+                  className="w-full px-4 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
+                />
+              </div>
+
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Contraseña"
+                  className="w-full px-4 pr-11 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#14261c] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+
+              {tab === 'register' && (
+                <div>
+                  <select
+                    value={selectedRole}
+                    onChange={(e) => setSelectedRole(e.target.value as UserRole)}
+                    className="w-full px-4 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40"
+                  >
+                    {rolesCatalog.map((r) => (
+                      <option key={r.id} value={r.id}>{r.label}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between text-xs text-[#4b6355] pt-0.5">
+                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="rounded border-[#d1d5db] text-[#0c2b1e]"
+                  />
+                  <span>Recordarme</span>
+                </label>
+                <span className="font-mono text-[11px] text-[#2d8c3a]">
+                  Clave demo: EcoCommunity2026*
+                </span>
+              </div>
+
+              {error && (
+                <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-600">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 rounded-lg bg-[#0c2b1e] hover:bg-[#14422f] text-white text-sm font-semibold transition-all shadow-md cursor-pointer disabled:opacity-60"
+              >
+                {loading
+                  ? 'Conectando con MySQL...'
+                  : tab === 'login'
+                  ? 'Iniciar sesión'
+                  : 'Crear cuenta'}
+              </button>
+            </form>
+
+            {/* Acceso rápido compacto 1-clic */}
+            <div className="pt-3 border-t border-[#f0f0eb] space-y-2">
+              <span className="text-[11px] font-semibold text-[#6c6c6c] uppercase tracking-wider block text-center">
+                Acceso rápido por rol (1 clic)
+              </span>
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {[
+                  { id: 'ciudadano' as UserRole, label: 'Ciudadano' },
+                  { id: 'recolector' as UserRole, label: 'Recolector' },
+                  { id: 'punto_acopio' as UserRole, label: 'Centro Acopio' },
+                  { id: 'marca_aliada' as UserRole, label: 'Marca ESG' },
+                  { id: 'admin' as UserRole, label: 'Admin' },
+                ].map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    disabled={loading}
+                    onClick={() => handleQuickPresetLogin(r.id)}
+                    className="px-3 py-1.5 rounded-full bg-[#f3f7f2] hover:bg-[#d7eb80] border border-[#c5d6c3] text-xs font-semibold text-[#14261c] transition-colors cursor-pointer"
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center text-[11px] text-[#9ca3af]">
+            Copyright © 2026 EcoCommunity · V2.0
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-lg bg-[#ffffff] rounded-[20px] overflow-hidden text-[#333333] border border-[#f0f0eb] shadow-2xl flex flex-col max-h-[92vh]">
         {/* Modal Header */}
         <div className="p-6 pb-4 border-b border-[#f0f0eb] flex items-center justify-between">
           <div className="flex items-center gap-2">
