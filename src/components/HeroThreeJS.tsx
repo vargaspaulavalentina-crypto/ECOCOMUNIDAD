@@ -472,7 +472,7 @@ export const HeroThreeJS: React.FC<HeroThreeJSProps> = ({
 
   return (
     <section
-      className="relative rounded-[24px] overflow-hidden border border-emerald-500/20 shadow-[0_25px_80px_rgba(0,0,0,0.85)]"
+      className="relative w-full flex-1 flex flex-col justify-between overflow-hidden min-h-[calc(100vh-80px)]"
       style={{
         backgroundColor: '#050b07',
         backgroundImage: `
@@ -482,11 +482,10 @@ export const HeroThreeJS: React.FC<HeroThreeJSProps> = ({
           radial-gradient(circle at 73% 48%, rgba(16, 185, 129, 0.22) 0%, rgba(5, 11, 7, 0.96) 64%)
         `,
         backgroundSize: '28px 28px, 56px 56px, 56px 56px, 100% 100%',
-        minHeight: '640px',
       }}
     >
       {/* Marco superior sutil tipo ventana de plataforma corporativa futurista */}
-      <div className="relative z-20 flex items-center justify-between px-6 py-3 border-b border-white/[0.07] bg-black/40 backdrop-blur-md">
+      <div className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-3 border-b border-white/[0.07] bg-black/40 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]/80" />
@@ -501,8 +500,8 @@ export const HeroThreeJS: React.FC<HeroThreeJSProps> = ({
         </div>
       </div>
 
-      {/* CONTENEDOR PRINCIPAL 16:9 DE DOS COLUMNAS */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center min-h-[590px] px-6 sm:px-12 lg:px-14 py-10 gap-8">
+      {/* CONTENEDOR PRINCIPAL DE DOS COLUMNAS ADAPTADO A TODA LA PANTALLA */}
+      <div className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center px-6 sm:px-12 lg:px-16 py-10 gap-8">
         {/* ═══════════════════════════════════════════════════════════════════
             SECCIÓN IZQUIERDA: JERARQUÍA EDITORIAL, CONTROLES, MÉTRICAS Y MÓDULOS
            ═══════════════════════════════════════════════════════════════════ */}
