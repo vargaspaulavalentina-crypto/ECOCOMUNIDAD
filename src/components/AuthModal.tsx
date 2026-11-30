@@ -163,7 +163,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   if (asPage) {
     return (
-      <div className="flex-1 w-full min-h-[calc(100vh-80px)] grid grid-cols-1 lg:grid-cols-12 bg-[#ffffff]">
+      <div className="flex-1 w-full h-[calc(100vh-80px)] min-h-[580px] grid grid-cols-1 lg:grid-cols-12 bg-[#ffffff] overflow-hidden">
         {/* Columna Izquierda: Fotografía real de reciclaje a pantalla completa */}
         <div className="hidden lg:block lg:col-span-6 relative overflow-hidden bg-[#07150d]">
           <img
@@ -184,7 +184,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Columna Derecha: Panel de Acceso limpio */}
-        <div className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-14 lg:px-20 py-8 bg-[#ffffff] text-[#14261c]">
+        <div className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-5 bg-[#ffffff] text-[#14261c] overflow-y-auto">
           <div className="flex items-center justify-between">
             <button
               type="button"
@@ -216,22 +216,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
           </div>
 
-          <div className="w-full max-w-md mx-auto my-auto py-8 space-y-6">
-            {/* Logo institucional */}
-            <div className="flex flex-col items-center text-center space-y-1">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#eaf2e8] border border-[#c5d6c3] flex items-center justify-center">
+          <div className="w-full max-w-md mx-auto my-auto py-3 space-y-4">
+            {/* Logo institucional perfectamente centrado */}
+            <div className="flex flex-col items-center justify-center text-center space-y-1">
+              <div className="inline-flex items-center justify-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[#eaf2e8] border border-[#c5d6c3] flex items-center justify-center shrink-0">
                   <Leaf className="w-5 h-5 text-[#2d8c3a]" />
                 </div>
-                <div className="text-left">
-                  <span className="text-xl font-extrabold tracking-tight text-[#14261c] block leading-none">
-                    eco<span className="text-[#2d8c3a]">community</span>
-                  </span>
-                  <span className="text-[11px] font-medium text-[#4b6355]">
-                    sostenibilidad ambiental
-                  </span>
-                </div>
+                <span className="text-2xl font-extrabold tracking-tight text-[#14261c] leading-none">
+                  eco<span className="text-[#2d8c3a]">community</span>
+                </span>
               </div>
+              <span className="text-[11px] font-medium text-[#4b6355] tracking-wide">
+                sostenibilidad ambiental
+              </span>
             </div>
 
             <div className="space-y-1.5">

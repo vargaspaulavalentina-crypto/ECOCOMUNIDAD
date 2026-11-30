@@ -399,7 +399,8 @@ export default function App() {
         )}
       </main>
 
-      {/* Ecological Forest Footer */}
+      {/* Ecological Forest Footer (solo cuando ya inició sesión) */}
+      {currentUser && (
       <footer className="border-t border-emerald-500/20 bg-[#07150d] py-10 mt-auto">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-white/70">
           <div className="flex items-center gap-3">
@@ -408,35 +409,23 @@ export default function App() {
             <span>· Plataforma de Economía Circular con Roles Privados</span>
           </div>
           <div className="flex items-center gap-5">
-            {currentUser ? (
-              <>
-                <span>Sesión activa: <strong className="text-[#d7eb80]">{currentUser.nombre}</strong> ({currentUser.rol})</span>
-                <button
-                  onClick={() => setRoleModalOpen(true)}
-                  className="font-semibold text-[#333333] hover:underline"
-                >
-                  Cambiar de Web Privada
-                </button>
-                <button
-                  onClick={handleLogout}
-                  className="hover:text-[#333333] transition-colors"
-                >
-                  Cerrar Sesión
-                </button>
-              </>
-            ) : (
-              <>
-                <button onClick={() => setAuthModalOpen(true)} className="hover:text-[#333333] transition-colors font-medium">
-                  Iniciar Sesión
-                </button>
-                <button onClick={() => setAuthModalOpen(true)} className="hover:text-[#333333] transition-colors font-medium">
-                  Registrarse
-                </button>
-              </>
-            )}
+            <span>Sesión activa: <strong className="text-[#d7eb80]">{currentUser.nombre}</strong> ({currentUser.rol})</span>
+            <button
+              onClick={() => setRoleModalOpen(true)}
+              className="font-semibold text-[#d7eb80] hover:underline cursor-pointer"
+            >
+              Cambiar de Web Privada
+            </button>
+            <button
+              onClick={handleLogout}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Cerrar Sesión
+            </button>
           </div>
         </div>
       </footer>
+      )}
 
       {/* Mobile Tab Bar */}
       <BottomTabBar
