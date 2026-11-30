@@ -217,9 +217,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
 
           <div className="w-full max-w-md mx-auto my-auto py-3 space-y-4">
-            {/* Logo institucional perfectamente centrado */}
-            <div className="flex flex-col items-center justify-center text-center space-y-1">
-              <div className="inline-flex items-center justify-center gap-2.5">
+            {/* Logo institucional alineado a la izquierda */}
+            <div className="flex flex-col items-start text-left space-y-1">
+              <div className="inline-flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[#eaf2e8] border border-[#c5d6c3] flex items-center justify-center shrink-0">
                   <Leaf className="w-5 h-5 text-[#2d8c3a]" />
                 </div>
