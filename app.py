@@ -944,7 +944,7 @@ def auth_login():
             user = cursor.fetchone()
 
             if not user:
-                return jsonify({'error': 'Credenciales inválidas.'}), 401
+                return jsonify({'error': 'Usuario no registrado o contraseña incorrecta. Si es tu primera vez, haz clic en "Crear Cuenta".'}), 401
             if user['estado'] != 'activo':
                 return jsonify({'error': 'Cuenta inactiva o suspendida.'}), 403
 

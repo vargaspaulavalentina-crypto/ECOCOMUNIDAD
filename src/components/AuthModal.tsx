@@ -167,8 +167,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Columna Izquierda: Fotografía real de reciclaje a pantalla completa */}
         <div className="hidden lg:block lg:col-span-6 relative overflow-hidden bg-[#07150d]">
           <img
-            src="/images/clean_point_center_1794427468143.jpg"
-            alt="Centro de reciclaje y economía circular EcoCommunity"
+            src="/images/login_recycling_plant.jpg"
+            alt="Planta de clasificación y reciclaje EcoCommunity"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050b07]/75 via-transparent to-[#050b07]/25" />
@@ -315,9 +315,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   />
                   <span>Recordarme</span>
                 </label>
-                <span className="font-mono text-[11px] text-[#2d8c3a]">
-                  Clave demo: EcoCommunity2026*
-                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab(tab === 'login' ? 'register' : 'login');
+                    setError(null);
+                  }}
+                  className="text-xs font-medium text-[#2d8c3a] hover:underline cursor-pointer"
+                >
+                  {tab === 'login' ? '¿No tienes cuenta? Regístrate' : '¿Ya tienes cuenta? Inicia sesión'}
+                </button>
               </div>
 
               {error && (
@@ -425,11 +432,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#6c6c6c]">
-                ACCESO RÁPIDO PARA PRUEBAS (1-CLIC):
+                ACCESO RÁPIDO POR ROL (1-CLIC):
               </span>
-              <span className="text-[11px] text-[#2d8c3a] font-semibold">
-                {loading ? 'Conectando...' : 'Clave demo: EcoCommunity2026*'}
-              </span>
+              {loading && (
+                <span className="text-[11px] text-[#2d8c3a] font-semibold">Conectando...</span>
+              )}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               <button
