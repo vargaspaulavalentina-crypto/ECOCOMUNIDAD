@@ -8,6 +8,7 @@ import { UserRole, UserProfile, ClassificationResult, Entrega, PuntoLimpio, User
 import { Navbar } from './components/Navbar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { HeroThreeJS } from './components/HeroThreeJS';
 import { DashboardView } from './components/DashboardView';
 import { DigitalReceiptModal } from './components/DigitalReceiptModal';
 import { RoleSwitcherModal } from './components/RoleSwitcherModal';
@@ -34,6 +35,7 @@ export default function App() {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [showLoginPage, setShowLoginPage] = useState(false);
+  const [activePage, setActivePage] = useState<'inicio' | 'portal'>('inicio');
   const [roleModalOpen, setRoleModalOpen] = useState(false);
   const [historicoModalOpen, setHistoricoModalOpen] = useState(false);
   const [walletData, setWalletData] = useState<UserWalletData | null>(null);
@@ -234,13 +236,13 @@ export default function App() {
     }
   };
 
-  // Called when user clicks "Iniciar Sesión / Usar App" or "Escanear Residuo"
+  // Called when user clicks "Iniciar Sesión" or "Escanear Residuo"
   const handleScanActionClick = () => {
     if (!currentUser) {
       setShowLoginPage(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      // If already logged in, stay or switch to citizen portal if needed
+      setActivePage('portal');
       if (currentUser.rol !== 'ciudadano') {
         handleSwitchRole('ciudadano');
       }
@@ -265,13 +267,15 @@ export default function App() {
         onLogout={() => {
           handleLogout();
           setShowLoginPage(false);
+          setActivePage('inicio');
         }}
         onNavigateHome={() => {
           if (!currentUser) {
             setShowLoginPage(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            handleScanActionClick();
+            setActivePage('inicio');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }}
         onOpenRoleSwitcher={() => setRoleModalOpen(true)}
@@ -284,7 +288,7 @@ export default function App() {
           <SiteLoadingSkeleton />
         ) : !currentUser ? (
           showLoginPage ? (
-            /* PÁGINA 2: INICIAR SESIÓN Y UTILIZAR LA APP */
+            /* PÁGINA DE INICIO DE SESIÓN */
             <AuthModal
               isOpen={true}
               asPage={true}
@@ -292,58 +296,98 @@ export default function App() {
               onLoginSuccess={(user) => {
                 handleLoginSuccess(user);
                 setShowLoginPage(false);
+                setActivePage('inicio');
               }}
             />
           ) : (
-            /* PÁGINA 1: PORTADA PRINCIPAL (ESTÉTICA DE INICIO) */
-            <DashboardView
-              walletData={walletData}
-              recentDeliveries={recentDeliveries}
-              onNavigate={(_tab) => handleScanActionClick()}
-              onSelectReceipt={(entrega) => {
-                setActiveReceipt(entrega);
-                setActivePunto(null);
-                setReceiptModalOpen(true);
-              }}
+            /* PÁGINA 1 (HOJA INDEPENDIENTE): SOLO PORTADA 3D + BOTÓN INICIAR SESIÓN */
+            <HeroThreeJS
+              onNavigate={() => handleScanActionClick()}
               onScanClick={handleScanActionClick}
+              walletStats={{
+                kgTotal: walletData?.estadisticas_impacto.kg_reciclados ?? 1.43,
+                saldo: walletData?.saldo_ecocoins ?? 178,
+                co2Total: walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08,
+              }}
             />
           )
         ) : (
-          /* AUTHENTICATED: Separate & Private Designated Web Portals for each role */
+          /* PÁGINA 2 (CON SESIÓN): PÁGINA WEB COMPLETA + PORTAL PRIVADO POR ROL */
           <>
-            {currentUser.rol === 'ciudadano' && (
-              <CitizenPrivateWeb
-                currentUser={currentUser}
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 bg-[#f8f8f6] border border-[#f0f0eb] rounded-full p-1.5 max-w-md mx-auto">
+              <button
+                type="button"
+                onClick={() => setActivePage('inicio')}
+                className={`flex-1 py-2 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  activePage === 'inicio'
+                    ? 'bg-[#333333] text-[#d7eb80] shadow-sm'
+                    : 'text-[#6c6c6c] hover:text-[#333333]'
+                }`}
+              >
+                Inicio Web EcoCommunity
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePage('portal')}
+                className={`flex-1 py-2 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  activePage === 'portal'
+                    ? 'bg-[#333333] text-[#d7eb80] shadow-sm'
+                    : 'text-[#6c6c6c] hover:text-[#333333]'
+                }`}
+              >
+                Mi Portal ({currentUser.rol.replace('_', ' ')})
+              </button>
+            </div>
+
+            {activePage === 'inicio' ? (
+              <DashboardView
                 walletData={walletData}
                 recentDeliveries={recentDeliveries}
-                scannedMaterial={scannedMaterial}
-                onClassificationSuccess={(res) => setScannedMaterial(res)}
-                onDeliveryComplete={handleDeliveryComplete}
-                isOffline={isOffline}
-                onQueueOfflineDelivery={handleQueueOfflineDelivery}
-                onRefreshWallet={fetchWallet}
+                onNavigate={(_tab) => setActivePage('portal')}
                 onSelectReceipt={(entrega) => {
                   setActiveReceipt(entrega);
                   setActivePunto(null);
                   setReceiptModalOpen(true);
                 }}
+                onScanClick={() => setActivePage('portal')}
               />
-            )}
+            ) : (
+              <>
+                {currentUser.rol === 'ciudadano' && (
+                  <CitizenPrivateWeb
+                    currentUser={currentUser}
+                    walletData={walletData}
+                    recentDeliveries={recentDeliveries}
+                    scannedMaterial={scannedMaterial}
+                    onClassificationSuccess={(res) => setScannedMaterial(res)}
+                    onDeliveryComplete={handleDeliveryComplete}
+                    isOffline={isOffline}
+                    onQueueOfflineDelivery={handleQueueOfflineDelivery}
+                    onRefreshWallet={fetchWallet}
+                    onSelectReceipt={(entrega) => {
+                      setActiveReceipt(entrega);
+                      setActivePunto(null);
+                      setReceiptModalOpen(true);
+                    }}
+                  />
+                )}
 
-            {currentUser.rol === 'recolector' && (
-              <CollectorPrivateWeb currentUser={currentUser} />
-            )}
+                {currentUser.rol === 'recolector' && (
+                  <CollectorPrivateWeb currentUser={currentUser} />
+                )}
 
-            {currentUser.rol === 'punto_acopio' && (
-              <DropoffCenterPrivateWeb currentUser={currentUser} />
-            )}
+                {currentUser.rol === 'punto_acopio' && (
+                  <DropoffCenterPrivateWeb currentUser={currentUser} />
+                )}
 
-            {currentUser.rol === 'marca_aliada' && (
-              <BrandPrivateWeb currentUser={currentUser} />
-            )}
+                {currentUser.rol === 'marca_aliada' && (
+                  <BrandPrivateWeb currentUser={currentUser} />
+                )}
 
-            {currentUser.rol === 'admin' && (
-              <AdminPrivateWeb currentUser={currentUser} />
+                {currentUser.rol === 'admin' && (
+                  <AdminPrivateWeb currentUser={currentUser} />
+                )}
+              </>
             )}
           </>
         )}
