@@ -31,13 +31,13 @@ load_dotenv()
 app = Flask(__name__, static_folder='dist', static_url_path='')
 CORS(app)
 
-# Configuracion de conexion a MySQL (XAMPP por defecto)
+# Configuracion de conexion a MySQL (XAMPP en local o variables de servidor en la nube)
 DB_CONFIG = {
-    'host': os.getenv('MYSQL_HOST', 'localhost'),
-    'port': int(os.getenv('MYSQL_PORT', 3306)),
-    'user': os.getenv('MYSQL_USER', 'root'),
-    'password': os.getenv('MYSQL_PASSWORD', ''),
-    'database': os.getenv('MYSQL_DATABASE', 'ecocommunity_db'),
+    'host': os.getenv('MYSQL_HOST') or os.getenv('MYSQLHOST', 'localhost'),
+    'port': int(os.getenv('MYSQL_PORT') or os.getenv('MYSQLPORT', 3306)),
+    'user': os.getenv('MYSQL_USER') or os.getenv('MYSQLUSER', 'root'),
+    'password': os.getenv('MYSQL_PASSWORD') or os.getenv('MYSQLPASSWORD', ''),
+    'database': os.getenv('MYSQL_DATABASE') or os.getenv('MYSQLDATABASE', 'ecocommunity_db'),
     'charset': 'utf8mb4',
     'cursorclass': DictCursor,
     'autocommit': True,
@@ -1693,9 +1693,9 @@ def serve_frontend(path):
     })
 
 if __name__ == '__main__':
-    port = int(os.getenv('FLASK_PORT', 5000))
+    port = int(os.getenv('PORT') or os.getenv('FLASK_PORT', 5000))
     print(f"============================================================")
-    print(f"  ECOCOMMUNITY - SERVIDOR PYTHON / FLASK / MYSQL (XAMPP)")
+    print(f"  ECOCOMMUNITY - SERVIDOR PYTHON / FLASK / MYSQL")
     print(f"  Puerto: {port} | Base de datos: {DB_CONFIG['database']}")
     print(f"============================================================")
     app.run(host='0.0.0.0', port=port, debug=False)
