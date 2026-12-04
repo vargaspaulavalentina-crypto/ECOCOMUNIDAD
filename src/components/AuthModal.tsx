@@ -163,8 +163,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   if (asPage) {
     return (
-      <div className="flex-1 w-full h-screen min-h-[640px] grid grid-cols-1 lg:grid-cols-[70%_30%] bg-[#ffffff] overflow-hidden">
-        {/* Columna Izquierda (70%): Fotografía .webp de alta calidad con filtro cálido */}
+      <div className="flex-1 w-full h-screen min-h-[640px] grid grid-cols-1 lg:grid-cols-[60%_40%] bg-[#ffffff] overflow-hidden">
+        {/* Columna Izquierda (60%): Fotografía .webp de alta calidad con filtro cálido */}
         <div className="hidden lg:block relative overflow-hidden bg-[#1f160b]">
           <img
             src="/images/login_recycling_plant.webp"
@@ -185,7 +185,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         </div>
 
-        {/* Columna Derecha (30%): Panel de Acceso limpio y accesible */}
+        {/* Columna Derecha (40%): Panel de Acceso limpio y accesible */}
         <div className="flex flex-col justify-between px-6 sm:px-8 xl:px-10 py-6 bg-[#ffffff] text-[#14261c] overflow-y-auto">
           <div className="flex items-center justify-between gap-2">
             <button
