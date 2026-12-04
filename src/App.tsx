@@ -312,16 +312,32 @@ export default function App() {
               }}
             />
           ) : (
-            /* PÁGINA 1 (HOJA INDEPENDIENTE): SOLO PORTADA 3D + BOTÓN INICIAR SESIÓN */
-            <HeroThreeJS
-              onNavigate={() => handleScanActionClick()}
-              onScanClick={handleScanActionClick}
-              walletStats={{
-                kgTotal: walletData?.estadisticas_impacto.kg_reciclados ?? 1.43,
-                saldo: walletData?.saldo_ecocoins ?? 178,
-                co2Total: walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08,
-              }}
-            />
+            /* PÁGINA 1 (LANDING PAGE): PORTADA 3D + CICLO EN 4 PASOS, TRANSPARENCIA Y ENTREGAS RECIENTES */
+            <>
+              <HeroThreeJS
+                onNavigate={() => handleScanActionClick()}
+                onScanClick={handleScanActionClick}
+                walletStats={{
+                  kgTotal: walletData?.estadisticas_impacto.kg_reciclados ?? 1.43,
+                  saldo: walletData?.saldo_ecocoins ?? 178,
+                  co2Total: walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08,
+                }}
+              />
+              <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+                <DashboardView
+                  hideHero={true}
+                  walletData={walletData}
+                  recentDeliveries={recentDeliveries}
+                  onNavigate={() => handleScanActionClick()}
+                  onSelectReceipt={(entrega) => {
+                    setActiveReceipt(entrega);
+                    setActivePunto(null);
+                    setReceiptModalOpen(true);
+                  }}
+                  onScanClick={handleScanActionClick}
+                />
+              </div>
+            </>
           )
         ) : (
           /* PÁGINA 2 (CON SESIÓN): PÁGINA WEB COMPLETA + PORTAL PRIVADO POR ROL */

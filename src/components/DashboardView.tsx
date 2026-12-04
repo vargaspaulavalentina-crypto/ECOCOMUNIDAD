@@ -22,6 +22,7 @@ interface DashboardViewProps {
   onNavigate: (tab: string) => void;
   onSelectReceipt: (entrega: Entrega) => void;
   onScanClick: () => void;
+  hideHero?: boolean;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -30,11 +31,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onNavigate,
   onSelectReceipt,
   onScanClick,
+  hideHero = false,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const saldo = walletData?.saldo_ecocoins ?? 178;
-  const kgTotal = walletData?.estadisticas_impacto.kg_reciclados ?? 1.43;
+  const recentKg = recentDeliveries.reduce((acc, item) => acc + Number(item.peso_kg || 0), 0);
+  const kgTotal =
+    (walletData?.estadisticas_impacto.kg_reciclados ?? 0) > 0
+      ? walletData!.estadisticas_impacto.kg_reciclados
+      : recentKg > 0
+      ? Number(recentKg.toFixed(2))
+      : 1.43;
   const co2Total = walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08;
   const arboles = walletData?.estadisticas_impacto.equivalencia_arboles ?? 0.1;
 
@@ -46,6 +54,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION: Full-bleed nature photography + Search bar + Floating Dark Stats */}
+      {!hideHero && (
       <LazySection>
         <div className="relative rounded-[20px] overflow-hidden min-h-[520px] sm:min-h-[580px] flex flex-col justify-between p-6 sm:p-12 text-center">
           {/* Nature Photo Backdrop */}
@@ -147,6 +156,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
       </LazySection>
+      )}
 
       {/* 2. VALUE PROPOSITION: 4-Column Nature Image Cards Grid */}
       <LazySection delayMs={100}>
