@@ -323,11 +323,12 @@ export default function App() {
                   co2Total: walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08,
                 }}
               />
-              <div className="w-full bg-gradient-to-b from-[#050e09] via-[#091c12] to-[#0c2216] text-white">
-                <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+              <div className="w-full h-24 sm:h-32 bg-gradient-to-b from-[#06130c] via-[#1f4d35]/55 to-[#e5f1e3]" />
+              <div className="w-full bg-gradient-to-b from-[#e5f1e3] via-[#eef6ec] to-[#f4f9f2] text-[#14261c]">
+                <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
                   <DashboardView
                     hideHero={true}
-                    darkTheme={true}
+                    darkTheme={false}
                     walletData={walletData}
                     recentDeliveries={recentDeliveries}
                     onNavigate={() => handleScanActionClick()}
