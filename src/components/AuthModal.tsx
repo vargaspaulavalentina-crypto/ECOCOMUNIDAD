@@ -187,7 +187,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Columna Derecha (40%): Panel de Acceso limpio y accesible */}
         <div className="flex flex-col justify-between px-6 sm:px-8 xl:px-10 py-6 bg-[#ffffff] text-[#14261c] overflow-y-auto">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-start">
             <button
               type="button"
               onClick={onClose}
@@ -196,26 +196,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <ArrowLeft className="w-5 h-5" />
               <span>Volver</span>
             </button>
-            <div className="inline-flex rounded-full bg-[#f3f7f2] p-1 border border-[#c5d6c3]">
-              <button
-                type="button"
-                onClick={() => { setTab('login'); setError(null); }}
-                className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
-                  tab === 'login' ? 'bg-[#0c2b1e] text-white shadow-sm' : 'text-[#334155]'
-                }`}
-              >
-                Iniciar Sesión
-              </button>
-              <button
-                type="button"
-                onClick={() => { setTab('register'); setError(null); }}
-                className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
-                  tab === 'register' ? 'bg-[#0c2b1e] text-white shadow-sm' : 'text-[#334155]'
-                }`}
-              >
-                Crear Cuenta
-              </button>
-            </div>
           </div>
 
           <div className="w-full max-w-md mx-auto my-auto py-4 space-y-5">
