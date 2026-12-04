@@ -323,19 +323,22 @@ export default function App() {
                   co2Total: walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08,
                 }}
               />
-              <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
-                <DashboardView
-                  hideHero={true}
-                  walletData={walletData}
-                  recentDeliveries={recentDeliveries}
-                  onNavigate={() => handleScanActionClick()}
-                  onSelectReceipt={(entrega) => {
-                    setActiveReceipt(entrega);
-                    setActivePunto(null);
-                    setReceiptModalOpen(true);
-                  }}
-                  onScanClick={handleScanActionClick}
-                />
+              <div className="w-full bg-gradient-to-b from-[#050e09] via-[#091c12] to-[#0c2216] text-white">
+                <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+                  <DashboardView
+                    hideHero={true}
+                    darkTheme={true}
+                    walletData={walletData}
+                    recentDeliveries={recentDeliveries}
+                    onNavigate={() => handleScanActionClick()}
+                    onSelectReceipt={(entrega) => {
+                      setActiveReceipt(entrega);
+                      setActivePunto(null);
+                      setReceiptModalOpen(true);
+                    }}
+                    onScanClick={handleScanActionClick}
+                  />
+                </div>
               </div>
             </>
           )

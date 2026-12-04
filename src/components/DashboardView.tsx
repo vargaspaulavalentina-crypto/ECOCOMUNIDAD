@@ -23,6 +23,7 @@ interface DashboardViewProps {
   onSelectReceipt: (entrega: Entrega) => void;
   onScanClick: () => void;
   hideHero?: boolean;
+  darkTheme?: boolean;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -32,8 +33,27 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onSelectReceipt,
   onScanClick,
   hideHero = false,
+  darkTheme = false,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+
+  const cardClass = darkTheme
+    ? 'bg-[#0d2418]/85 border border-emerald-400/20 rounded-[20px] shadow-lg backdrop-blur-sm'
+    : 'card-ecosia';
+  const kickerClass = darkTheme ? 'text-[#d7eb80]' : 'text-[#6c6c6c]';
+  const headingClass = darkTheme ? 'text-white' : 'text-[#333333]';
+  const bodyClass = darkTheme ? 'text-[#b6d1c2]' : 'text-[#6c6c6c]';
+  const linkClass = darkTheme ? 'text-[#d7eb80]' : 'text-[#333333]';
+  const dividerClass = darkTheme ? 'border-emerald-400/15' : 'border-[#bebeb9]/40';
+  const listDivideClass = darkTheme ? 'divide-emerald-400/15' : 'divide-[#bebeb9]/30';
+  const rowHoverClass = darkTheme ? 'hover:bg-[#133322]' : 'hover:bg-[#ffffff]';
+  const subCardClass = darkTheme
+    ? 'bg-[#08170f]/80 border border-emerald-400/20'
+    : 'bg-[#ffffff] border border-[#bebeb9]/30';
+  const ghostBtnClass = darkTheme
+    ? 'inline-flex items-center justify-center rounded-full border border-emerald-400/35 text-[#d7eb80] hover:bg-emerald-400/10 font-semibold transition-colors cursor-pointer'
+    : 'btn-pill-ghost';
+  const imgBoxBgClass = darkTheme ? 'bg-[#08170f]' : 'bg-[#ffffff]';
 
   const saldo = walletData?.saldo_ecocoins ?? 178;
   const recentKg = recentDeliveries.reduce((acc, item) => acc + Number(item.peso_kg || 0), 0);
@@ -162,19 +182,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <LazySection delayMs={100}>
         <div className="space-y-10">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#6c6c6c]">
+            <span className={`text-xs font-bold uppercase tracking-[0.1em] ${kickerClass}`}>
               ¿CÓMO FUNCIONA ECOCOMMUNITY?
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#333333] leading-tight">
+            <h2 className={`text-3xl sm:text-4xl font-bold ${headingClass} leading-tight`}>
               El ciclo de reciclaje ciudadano en cuatro pasos
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Step 1 */}
-            <div className="card-ecosia p-4 space-y-4 flex flex-col justify-between group">
+            <div className={`${cardClass} p-4 space-y-4 flex flex-col justify-between group`}>
               <div>
-                <div className="rounded-[20px] overflow-hidden aspect-[4/3] mb-4 bg-[#ffffff]">
+                <div className={`rounded-[20px] overflow-hidden aspect-[4/3] mb-4 ${imgBoxBgClass}`}>
                   <img
                     src="/images/clean_point_center_1794427468143.jpg"
                     alt="Centro de clasificación asistido por IA"
@@ -182,20 +202,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-[11px] font-bold text-[#6c6c6c] uppercase tracking-wider block mb-1">
+                <span className={`text-[11px] font-bold ${kickerClass} uppercase tracking-wider block mb-1`}>
                   PASO 01
                 </span>
-                <h3 className="text-lg font-bold text-[#333333] mb-2 leading-snug">
+                <h3 className={`text-lg font-bold ${headingClass} mb-2 leading-snug`}>
                   Clasificación con IA Gemini
                 </h3>
-                <p className="text-sm text-[#6c6c6c] leading-relaxed">
+                <p className={`text-sm ${bodyClass} leading-relaxed`}>
                   Fotografía el empaque o escanea su código de barras. Nuestro modelo identifica el polímero exacto y guía su limpieza.
                 </p>
               </div>
 
               <button
                 onClick={() => onNavigate('escanear')}
-                className="mt-4 text-xs font-semibold text-[#333333] flex items-center gap-1 group-hover:underline"
+                className={`mt-4 text-xs font-semibold ${linkClass} flex items-center gap-1 group-hover:underline cursor-pointer`}
               >
                 <span>Probar escáner</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -203,9 +223,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Step 2 */}
-            <div className="card-ecosia p-4 space-y-4 flex flex-col justify-between group">
+            <div className={`${cardClass} p-4 space-y-4 flex flex-col justify-between group`}>
               <div>
-                <div className="rounded-[20px] overflow-hidden aspect-[4/3] mb-4 bg-[#ffffff]">
+                <div className={`rounded-[20px] overflow-hidden aspect-[4/3] mb-4 ${imgBoxBgClass}`}>
                   <img
                     src="/images/smart_deposit_bin_1794427469235.jpg"
                     alt="Contenedor inteligente de depósito"
@@ -213,20 +233,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-[11px] font-bold text-[#6c6c6c] uppercase tracking-wider block mb-1">
+                <span className={`text-[11px] font-bold ${kickerClass} uppercase tracking-wider block mb-1`}>
                   PASO 02
                 </span>
-                <h3 className="text-lg font-bold text-[#333333] mb-2 leading-snug">
+                <h3 className={`text-lg font-bold ${headingClass} mb-2 leading-snug`}>
                   Geofencing Hiperlocal
                 </h3>
-                <p className="text-sm text-[#6c6c6c] leading-relaxed">
+                <p className={`text-sm ${bodyClass} leading-relaxed`}>
                   Ubica el punto limpio más cercano en el mapa. La tolva física solo se autoriza cuando tu GPS confirma menos de 20 metros reales.
                 </p>
               </div>
 
               <button
                 onClick={() => onNavigate('mapa')}
-                className="mt-4 text-xs font-semibold text-[#333333] flex items-center gap-1 group-hover:underline"
+                className={`mt-4 text-xs font-semibold ${linkClass} flex items-center gap-1 group-hover:underline cursor-pointer`}
               >
                 <span>Explorar mapa</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -234,9 +254,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Step 3 */}
-            <div className="card-ecosia p-4 space-y-4 flex flex-col justify-between group">
+            <div className={`${cardClass} p-4 space-y-4 flex flex-col justify-between group`}>
               <div>
-                <div className="rounded-[20px] overflow-hidden aspect-[4/3] mb-4 bg-[#ffffff]">
+                <div className={`rounded-[20px] overflow-hidden aspect-[4/3] mb-4 ${imgBoxBgClass}`}>
                   <img
                     src="/images/circular_goods_1794427468847.jpg"
                     alt="Recompensas y marcas circulares"
@@ -244,20 +264,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-[11px] font-bold text-[#6c6c6c] uppercase tracking-wider block mb-1">
+                <span className={`text-[11px] font-bold ${kickerClass} uppercase tracking-wider block mb-1`}>
                   PASO 03
                 </span>
-                <h3 className="text-lg font-bold text-[#333333] mb-2 leading-snug">
+                <h3 className={`text-lg font-bold ${headingClass} mb-2 leading-snug`}>
                   Recompensas Ecocoins
                 </h3>
-                <p className="text-sm text-[#6c6c6c] leading-relaxed">
+                <p className={`text-sm ${bodyClass} leading-relaxed`}>
                   Escanea el código QR adherido al contenedor y recibe de inmediato Ecocoins para canjear en café orgánico y transporte sostenible.
                 </p>
               </div>
 
               <button
                 onClick={() => onNavigate('billetera')}
-                className="mt-4 text-xs font-semibold text-[#333333] flex items-center gap-1 group-hover:underline"
+                className={`mt-4 text-xs font-semibold ${linkClass} flex items-center gap-1 group-hover:underline cursor-pointer`}
               >
                 <span>Ver catálogo</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -265,9 +285,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Step 4 */}
-            <div className="card-ecosia p-4 space-y-4 flex flex-col justify-between group">
+            <div className={`${cardClass} p-4 space-y-4 flex flex-col justify-between group`}>
               <div>
-                <div className="rounded-[20px] overflow-hidden aspect-[4/3] mb-4 bg-[#ffffff]">
+                <div className={`rounded-[20px] overflow-hidden aspect-[4/3] mb-4 ${imgBoxBgClass}`}>
                   <img
                     src="/images/eco_hub_hero_1794427467724.jpg"
                     alt="Impacto ambiental y cadena de custodia"
@@ -275,20 +295,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="text-[11px] font-bold text-[#6c6c6c] uppercase tracking-wider block mb-1">
+                <span className={`text-[11px] font-bold ${kickerClass} uppercase tracking-wider block mb-1`}>
                   PASO 04
                 </span>
-                <h3 className="text-lg font-bold text-[#333333] mb-2 leading-snug">
+                <h3 className={`text-lg font-bold ${headingClass} mb-2 leading-snug`}>
                   Trazabilidad Auditada ESG
                 </h3>
-                <p className="text-sm text-[#6c6c6c] leading-relaxed">
+                <p className={`text-sm ${bodyClass} leading-relaxed`}>
                   Cada entrega genera un recibo criptográfico con cadena de custodia hasta la planta de valorización bajo directivas ISO 14001.
                 </p>
               </div>
 
               <button
                 onClick={() => onNavigate('impacto')}
-                className="mt-4 text-xs font-semibold text-[#333333] flex items-center gap-1 group-hover:underline"
+                className={`mt-4 text-xs font-semibold ${linkClass} flex items-center gap-1 group-hover:underline cursor-pointer`}
               >
                 <span>Revisar auditoría</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -300,7 +320,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* 3. TRANSPARENCY DONUT CHART SPLIT: Ecosia Signature Visualization */}
       <LazySection delayMs={150}>
-        <div className="card-ecosia p-8 sm:p-14 rounded-[20px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className={`${cardClass} p-8 sm:p-14 rounded-[20px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center`}>
           {/* Left Column: Donut Chart Visualization (5 cols) */}
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="relative w-56 h-56 sm:w-64 sm:h-64">
@@ -360,17 +380,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </svg>
               {/* Center Metric Label */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-                <span className="text-3xl sm:text-4xl font-bold text-[#333333] tabular-nums">
+                <span className={`text-3xl sm:text-4xl font-bold ${headingClass} tabular-nums`}>
                   {kgTotal} kg
                 </span>
-                <span className="text-xs text-[#6c6c6c] font-medium leading-tight mt-0.5">
+                <span className={`text-xs ${bodyClass} font-medium leading-tight mt-0.5`}>
                   residuos valorizados este mes
                 </span>
               </div>
             </div>
 
             {/* Natural Palette Legend */}
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-6 text-xs text-[#333333]">
+            <div className={`flex flex-wrap justify-center gap-x-4 gap-y-2 mt-6 text-xs ${headingClass}`}>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2d8c3a]" />
                 <span>Plástico PET (45%)</span>
@@ -396,23 +416,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           {/* Right Column: Editorial Explanation (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#6c6c6c] block">
+            <span className={`text-xs font-bold uppercase tracking-[0.1em] ${kickerClass} block`}>
               REPORTE MENSUAL DE TRANSPARENCIA
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#333333] leading-tight">
+            <h2 className={`text-3xl sm:text-4xl font-bold ${headingClass} leading-tight`}>
               Somos 100% transparentes con el destino de cada gramo.
             </h2>
-            <p className="text-base text-[#6c6c6c] leading-relaxed">
+            <p className={`text-base ${bodyClass} leading-relaxed`}>
               Al igual que los informes forestales de Ecosia, publicamos periódicamente nuestros balances de masa, registros de báscula en plantas de acopio y auditorías criptográficas de recibos ciudadanos.
             </p>
-            <p className="text-sm text-[#6c6c6c] leading-relaxed">
+            <p className={`text-sm ${bodyClass} leading-relaxed`}>
               Cada kilogramo desviado genera créditos de carbono verificados y reduce la necesidad de materias primas vírgenes en la industria del embalaje.
             </p>
 
             <div className="pt-3 flex flex-wrap gap-3">
               <button
                 onClick={() => onNavigate('impacto')}
-                className="btn-pill-ghost text-xs py-3 px-6"
+                className={`${ghostBtnClass} text-xs py-3 px-6`}
               >
                 <span>Ver informe de trazabilidad</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -420,9 +440,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <button
                 onClick={() => onNavigate('escanear')}
-                className="btn-pill-lime text-xs py-3 px-6"
+                className="btn-pill-lime text-xs py-3 px-6 text-[#14261c]"
               >
-                <Sparkles className="w-4 h-4 mr-2 text-[#333333]" />
+                <Sparkles className="w-4 h-4 mr-2 text-[#14261c]" />
                 <span>Contribuir Hoy</span>
               </button>
             </div>
@@ -434,46 +454,46 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <LazySection delayMs={200}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Deliveries Audit List (7 cols) */}
-          <div className="lg:col-span-7 card-ecosia p-6 sm:p-8 rounded-[20px] space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#bebeb9]/40">
+          <div className={`lg:col-span-7 ${cardClass} p-6 sm:p-8 rounded-[20px] space-y-6`}>
+            <div className={`flex items-center justify-between pb-3 border-b ${dividerClass}`}>
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#6c6c6c] block">
+                <span className={`text-xs font-bold uppercase tracking-wider ${kickerClass} block`}>
                   REGISTRO AUDITADO
                 </span>
-                <h3 className="text-xl font-bold text-[#333333]">Entregas Recientes</h3>
+                <h3 className={`text-xl font-bold ${headingClass}`}>Entregas Recientes</h3>
               </div>
               <button
                 onClick={() => onNavigate('billetera')}
-                className="text-xs font-semibold text-[#333333] hover:underline"
+                className={`text-xs font-semibold ${linkClass} hover:underline cursor-pointer`}
               >
                 Ver todas →
               </button>
             </div>
 
-            <div className="divide-y divide-[#bebeb9]/30">
+            <div className={`divide-y ${listDivideClass}`}>
               {recentDeliveries.slice(0, 4).map((item) => (
                 <div
                   key={item.id}
                   onClick={() => onSelectReceipt(item)}
-                  className="py-4 flex items-center justify-between gap-4 hover:bg-[#ffffff] px-3 rounded-[16px] cursor-pointer transition-colors"
+                  className={`py-4 flex items-center justify-between gap-4 ${rowHoverClass} px-3 rounded-[16px] cursor-pointer transition-colors`}
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs text-[#6c6c6c] mb-1">
-                      <span className="font-semibold text-[#333333]">{item.categoria}</span>
+                    <div className={`flex items-center gap-2 text-xs ${bodyClass} mb-1`}>
+                      <span className={`font-semibold ${headingClass}`}>{item.categoria}</span>
                       <span aria-hidden="true">·</span>
                       <span>{new Date(item.fecha_entrega).toLocaleDateString()}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="capitalize text-[#333333]">{item.cadena_custodia_paso.replace('_', ' ')}</span>
+                      <span className={`capitalize ${linkClass}`}>{item.cadena_custodia_paso.replace('_', ' ')}</span>
                     </div>
-                    <h4 className="text-sm font-semibold text-[#333333] truncate">{item.material_nombre}</h4>
-                    <p className="text-xs text-[#6c6c6c]">
-                      Peso: <span className="tabular-nums font-semibold text-[#333333]">{item.peso_kg} kg</span> · GPS: {item.distancia_metros}m
+                    <h4 className={`text-sm font-semibold ${headingClass} truncate`}>{item.material_nombre}</h4>
+                    <p className={`text-xs ${bodyClass}`}>
+                      Peso: <span className={`tabular-nums font-semibold ${headingClass}`}>{item.peso_kg} kg</span> · GPS: {item.distancia_metros}m
                     </p>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-sm font-bold text-[#333333] block tabular-nums">+{item.puntos_otorgados} EC</span>
-                    <span className="text-[11px] text-[#2d8c3a] font-semibold tabular-nums">{item.co2_ahorrado_kg} kg CO2</span>
+                    <span className={`text-sm font-bold ${headingClass} block tabular-nums`}>+{item.puntos_otorgados} EC</span>
+                    <span className={`text-[11px] ${darkTheme ? 'text-[#d7eb80]' : 'text-[#2d8c3a]'} font-semibold tabular-nums`}>{item.co2_ahorrado_kg} kg CO2</span>
                   </div>
                 </div>
               ))}
@@ -481,16 +501,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Featured Allied Rewards Teaser (5 cols) */}
-          <div className="lg:col-span-5 card-ecosia p-6 sm:p-8 rounded-[20px] flex flex-col justify-between">
+          <div className={`lg:col-span-5 ${cardClass} p-6 sm:p-8 rounded-[20px] flex flex-col justify-between`}>
             <div>
-              <div className="mb-4 pb-3 border-b border-[#bebeb9]/40">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#6c6c6c] block">
+              <div className={`mb-4 pb-3 border-b ${dividerClass}`}>
+                <span className={`text-xs font-bold uppercase tracking-wider ${kickerClass} block`}>
                   CANJES DE ECONOMÍA CIRCULAR
                 </span>
-                <h3 className="text-xl font-bold text-[#333333]">Recompensas Populares</h3>
+                <h3 className={`text-xl font-bold ${headingClass}`}>Recompensas Populares</h3>
               </div>
 
-              <div className="rounded-[20px] overflow-hidden mb-5 bg-[#ffffff]">
+              <div className={`rounded-[20px] overflow-hidden mb-5 ${imgBoxBgClass}`}>
                 <img
                   src="/images/circular_goods_1794427468847.jpg"
                   alt="Productos de economía circular"
@@ -500,27 +520,27 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-[16px] bg-[#ffffff] border border-[#bebeb9]/30 flex items-center justify-between">
+                <div className={`p-3.5 rounded-[16px] ${subCardClass} flex items-center justify-between`}>
                   <div>
-                    <h5 className="text-xs font-semibold text-[#333333]">Café Orgánico Especial</h5>
-                    <p className="text-[11px] text-[#6c6c6c]">GreenRoast Coffee · 100% compostable</p>
+                    <h5 className={`text-xs font-semibold ${headingClass}`}>Café Orgánico Especial</h5>
+                    <p className={`text-[11px] ${bodyClass}`}>GreenRoast Coffee · 100% compostable</p>
                   </div>
-                  <span className="text-xs font-bold text-[#333333] tabular-nums">50 EC</span>
+                  <span className={`text-xs font-bold ${linkClass} tabular-nums`}>50 EC</span>
                 </div>
 
-                <div className="p-3.5 rounded-[16px] bg-[#ffffff] border border-[#bebeb9]/30 flex items-center justify-between">
+                <div className={`p-3.5 rounded-[16px] ${subCardClass} flex items-center justify-between`}>
                   <div>
-                    <h5 className="text-xs font-semibold text-[#333333]">Adopta 1 Árbol Nativo</h5>
-                    <p className="text-[11px] text-[#6c6c6c]">Fundación Bosque Nativo · Reforestación</p>
+                    <h5 className={`text-xs font-semibold ${headingClass}`}>Adopta 1 Árbol Nativo</h5>
+                    <p className={`text-[11px] ${bodyClass}`}>Fundación Bosque Nativo · Reforestación</p>
                   </div>
-                  <span className="text-xs font-bold text-[#333333] tabular-nums">150 EC</span>
+                  <span className={`text-xs font-bold ${linkClass} tabular-nums`}>150 EC</span>
                 </div>
               </div>
             </div>
 
             <button
               onClick={() => onNavigate('billetera')}
-              className="w-full mt-6 btn-pill-lime text-xs py-3 flex items-center justify-center gap-1.5"
+              className="w-full mt-6 btn-pill-lime text-xs py-3 text-[#14261c] flex items-center justify-center gap-1.5"
             >
               <span>Explorar Todos los Cupones</span>
               <ArrowRight className="w-3.5 h-3.5" />
