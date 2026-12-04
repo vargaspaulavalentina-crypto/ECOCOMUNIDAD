@@ -163,43 +163,45 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   if (asPage) {
     return (
-      <div className="flex-1 w-full h-[calc(100vh-80px)] min-h-[580px] grid grid-cols-1 lg:grid-cols-12 bg-[#ffffff] overflow-hidden">
-        {/* Columna Izquierda: Fotografía real de reciclaje a pantalla completa */}
-        <div className="hidden lg:block lg:col-span-6 relative overflow-hidden bg-[#07150d]">
+      <div className="flex-1 w-full h-screen min-h-[640px] grid grid-cols-1 lg:grid-cols-[70%_30%] bg-[#ffffff] overflow-hidden">
+        {/* Columna Izquierda (70%): Fotografía .webp de alta calidad con filtro cálido */}
+        <div className="hidden lg:block relative overflow-hidden bg-[#1f160b]">
           <img
-            src="/images/login_recycling_plant.jpg"
+            src="/images/login_recycling_plant.webp"
             alt="Planta de clasificación y reciclaje EcoCommunity"
             className="absolute inset-0 w-full h-full object-cover object-center"
+            style={{ filter: 'brightness(1.06) contrast(1.04) saturate(1.18) sepia(0.14)' }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050b07]/75 via-transparent to-[#050b07]/25" />
-          <div className="absolute bottom-8 left-8 right-8 text-white space-y-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#07150d]/80 border border-emerald-400/30 text-[11px] font-mono text-[#d7eb80] uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-[#d7eb80]" />
+          {/* Filtro cálido luminoso para transmitir energía y optimismo */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#3b2208]/60 via-[#f59e0b]/12 to-[#fde68a]/15 pointer-events-none" />
+          <div className="absolute bottom-10 left-10 right-10 text-white space-y-3">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#241608]/80 border border-amber-300/40 text-xs font-mono text-[#fef08a] uppercase tracking-wider shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#d7eb80]" />
               Trazabilidad ESG & Geofencing
             </span>
-            <p className="text-lg font-semibold text-white/95 max-w-md">
+            <p className="text-2xl font-bold text-white drop-shadow-md max-w-xl leading-snug">
               Conectamos ciudadanos, recicladores y centros de acopio en una red verificable.
             </p>
           </div>
         </div>
 
-        {/* Columna Derecha: Panel de Acceso limpio */}
-        <div className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-5 bg-[#ffffff] text-[#14261c] overflow-y-auto">
-          <div className="flex items-center justify-between">
+        {/* Columna Derecha (30%): Panel de Acceso limpio y accesible */}
+        <div className="flex flex-col justify-between px-6 sm:px-8 xl:px-10 py-6 bg-[#ffffff] text-[#14261c] overflow-y-auto">
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4b6355] hover:text-[#14261c] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#334155] hover:text-[#0c2b1e] transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Volver a la portada</span>
+              <ArrowLeft className="w-5 h-5" />
+              <span>Volver</span>
             </button>
-            <div className="inline-flex rounded-full bg-[#f3f7f2] p-1 border border-[#dce8da]">
+            <div className="inline-flex rounded-full bg-[#f3f7f2] p-1 border border-[#c5d6c3]">
               <button
                 type="button"
                 onClick={() => { setTab('login'); setError(null); }}
-                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  tab === 'login' ? 'bg-[#0c2b1e] text-white' : 'text-[#4b6355]'
+                className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
+                  tab === 'login' ? 'bg-[#0c2b1e] text-white shadow-sm' : 'text-[#334155]'
                 }`}
               >
                 Iniciar Sesión
@@ -207,8 +209,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <button
                 type="button"
                 onClick={() => { setTab('register'); setError(null); }}
-                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  tab === 'register' ? 'bg-[#0c2b1e] text-white' : 'text-[#4b6355]'
+                className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
+                  tab === 'register' ? 'bg-[#0c2b1e] text-white shadow-sm' : 'text-[#334155]'
                 }`}
               >
                 Crear Cuenta
@@ -216,37 +218,37 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
           </div>
 
-          <div className="w-full max-w-md mx-auto my-auto py-3 space-y-4">
+          <div className="w-full max-w-md mx-auto my-auto py-4 space-y-5">
             {/* Logo institucional alineado a la izquierda */}
             <div className="flex flex-col items-start text-left space-y-1">
-              <div className="inline-flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#eaf2e8] border border-[#c5d6c3] flex items-center justify-center shrink-0">
-                  <Leaf className="w-5 h-5 text-[#2d8c3a]" />
+              <div className="inline-flex items-center gap-3">
+                <div className="w-11 h-11 rounded-xl bg-[#eaf2e8] border border-[#c5d6c3] flex items-center justify-center shrink-0">
+                  <Leaf className="w-6 h-6 text-[#2d8c3a]" />
                 </div>
-                <span className="text-2xl font-extrabold tracking-tight text-[#14261c] leading-none">
+                <span className="text-3xl font-extrabold tracking-tight text-[#14261c] leading-none">
                   eco<span className="text-[#2d8c3a]">community</span>
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-[#4b6355] tracking-wide">
+              <span className="text-sm font-semibold text-[#4b6355] tracking-wide">
                 sostenibilidad ambiental
               </span>
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-xs font-bold text-[#14261c] block">
+              <span className="text-sm font-bold text-[#1e6b3a] block">
                 {tab === 'login' ? 'Acceso a la Plataforma' : 'Registro de Nuevo Usuario'}
               </span>
-              <h2 className="text-2xl font-bold text-[#0c2b1e] tracking-tight">
-                {tab === 'login' ? 'Bienvenido a EcoCommunity' : 'Crea tu cuenta en EcoCommunity'}
+              <h2 className="text-3xl font-extrabold text-[#0c2b1e] tracking-tight leading-tight">
+                {tab === 'login' ? 'Bienvenido a EcoCommunity' : 'Crea tu cuenta'}
               </h2>
-              <p className="text-xs text-[#6c6c6c]">
+              <p className="text-base text-[#4b5563] leading-relaxed">
                 {tab === 'login'
-                  ? 'Por favor, inicia sesión con tu correo electrónico y contraseña.'
+                  ? 'Ingresa tu correo electrónico y contraseña para continuar.'
                   : 'Completa tus datos para comenzar a reciclar y ganar Ecocoins.'}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3.5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {tab === 'register' && (
                 <div>
                   <input
@@ -255,7 +257,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Nombre completo"
-                    className="w-full px-4 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#ffffff] border-2 border-[#cbd5e1] text-base text-[#14261c] placeholder-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
                   />
                 </div>
               )}
@@ -267,7 +269,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Correo electrónico"
-                  className="w-full px-4 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#ffffff] border-2 border-[#cbd5e1] text-base text-[#14261c] placeholder-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
                 />
               </div>
 
@@ -278,14 +280,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Contraseña"
-                  className="w-full px-4 pr-11 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
+                  className="w-full px-4 pr-12 py-3.5 rounded-xl bg-[#ffffff] border-2 border-[#cbd5e1] text-base text-[#14261c] placeholder-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40 focus:border-[#2d8c3a]"
                 />
                 <button
                   type="button"
+                  aria-label="Mostrar u ocultar contraseña"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#14261c] cursor-pointer"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#14261c] cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
 
@@ -294,7 +297,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <select
                     value={selectedRole}
                     onChange={(e) => setSelectedRole(e.target.value as UserRole)}
-                    className="w-full px-4 py-3 rounded-lg bg-[#ffffff] border border-[#d1d5db] text-sm text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#ffffff] border-2 border-[#cbd5e1] text-base text-[#14261c] focus:outline-none focus:ring-2 focus:ring-[#2d8c3a]/40"
                   >
                     {rolesCatalog.map((r) => (
                       <option key={r.id} value={r.id}>{r.label}</option>
@@ -303,13 +306,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
               )}
 
-              <div className="flex items-center justify-between text-xs text-[#4b6355] pt-0.5">
-                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#334155] pt-0.5">
+                <label className="inline-flex items-center gap-2.5 cursor-pointer select-none font-medium">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded border-[#d1d5db] text-[#0c2b1e]"
+                    className="w-5 h-5 rounded border-[#94a3b8] accent-[#0c2b1e] cursor-pointer"
                   />
                   <span>Recordarme</span>
                 </label>
@@ -319,14 +322,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setTab(tab === 'login' ? 'register' : 'login');
                     setError(null);
                   }}
-                  className="text-xs font-medium text-[#2d8c3a] hover:underline cursor-pointer"
+                  className="text-sm font-bold text-[#1e6b3a] hover:underline cursor-pointer"
                 >
                   {tab === 'login' ? '¿No tienes cuenta? Regístrate' : '¿Ya tienes cuenta? Inicia sesión'}
                 </button>
               </div>
 
               {error && (
-                <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-600">
+                <div className="p-3.5 rounded-xl bg-red-50 border-2 border-red-200 text-sm font-medium text-red-700">
                   {error}
                 </div>
               )}
@@ -334,7 +337,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-lg bg-[#0c2b1e] hover:bg-[#14422f] text-white text-sm font-semibold transition-all shadow-md cursor-pointer disabled:opacity-60"
+                className="w-full py-4 rounded-xl bg-[#0c2b1e] hover:bg-[#14422f] text-white text-lg font-bold transition-all shadow-md cursor-pointer disabled:opacity-60"
               >
                 {loading
                   ? 'Conectando con MySQL...'
@@ -344,12 +347,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </button>
             </form>
 
-            {/* Acceso rápido compacto 1-clic */}
-            <div className="pt-3 border-t border-[#f0f0eb] space-y-2">
-              <span className="text-[11px] font-semibold text-[#6c6c6c] uppercase tracking-wider block text-center">
+            {/* Acceso rápido accesible 1-clic */}
+            <div className="pt-4 border-t border-[#e5ebe3] space-y-2.5">
+              <span className="text-xs font-bold text-[#4b5563] uppercase tracking-wider block text-center">
                 Acceso rápido por rol (1 clic)
               </span>
-              <div className="flex flex-wrap justify-center gap-1.5">
+              <div className="flex flex-wrap justify-center gap-2">
                 {[
                   { id: 'ciudadano' as UserRole, label: 'Ciudadano' },
                   { id: 'recolector' as UserRole, label: 'Recolector' },
@@ -362,7 +365,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     type="button"
                     disabled={loading}
                     onClick={() => handleQuickPresetLogin(r.id)}
-                    className="px-3 py-1.5 rounded-full bg-[#f3f7f2] hover:bg-[#d7eb80] border border-[#c5d6c3] text-xs font-semibold text-[#14261c] transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-full bg-[#f3f7f2] hover:bg-[#d7eb80] border border-[#b5ccb3] text-sm font-bold text-[#14261c] transition-colors cursor-pointer"
                   >
                     {r.label}
                   </button>
@@ -371,7 +374,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
           </div>
 
-          <div className="text-center text-[11px] text-[#9ca3af]">
+          <div className="text-center text-xs font-medium text-[#64748b] pt-2">
             Copyright © 2026 EcoCommunity · V2.0
           </div>
         </div>

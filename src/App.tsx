@@ -249,38 +249,44 @@ export default function App() {
     }
   };
 
+  const isLoginView = !isInitialLoading && !currentUser && showLoginPage;
+
   return (
     <div className="min-h-screen bg-[#f3f7f2] text-[#14261c] flex flex-col font-sans selection:bg-[#d7eb80] selection:text-[#14261c]">
-      {/* Offline simulation & synchronization bar */}
-      <OfflineIndicator
-        isOffline={isOffline}
-        onToggleOffline={() => setIsOffline(!isOffline)}
-        pendingSyncCount={offlineQueue.length}
-        onSyncPending={handleSyncPending}
-        isSyncing={isSyncing}
-      />
+      {/* Offline simulation & synchronization bar (oculta en la pantalla de logeo) */}
+      {!isLoginView && (
+        <OfflineIndicator
+          isOffline={isOffline}
+          onToggleOffline={() => setIsOffline(!isOffline)}
+          pendingSyncCount={offlineQueue.length}
+          onSyncPending={handleSyncPending}
+          isSyncing={isSyncing}
+        />
+      )}
 
-      {/* Main Top Bar */}
-      <Navbar
-        currentUser={currentUser}
-        onOpenAuthModal={() => handleScanActionClick()}
-        onLogout={() => {
-          handleLogout();
-          setShowLoginPage(false);
-          setActivePage('inicio');
-        }}
-        onNavigateHome={() => {
-          if (!currentUser) {
+      {/* Main Top Bar (oculta en la pantalla de logeo) */}
+      {!isLoginView && (
+        <Navbar
+          currentUser={currentUser}
+          onOpenAuthModal={() => handleScanActionClick()}
+          onLogout={() => {
+            handleLogout();
             setShowLoginPage(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else {
             setActivePage('inicio');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        onOpenRoleSwitcher={() => setRoleModalOpen(true)}
-        onOpenHistorico={() => setHistoricoModalOpen(true)}
-      />
+          }}
+          onNavigateHome={() => {
+            if (!currentUser) {
+              setShowLoginPage(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              setActivePage('inicio');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+          onOpenRoleSwitcher={() => setRoleModalOpen(true)}
+          onOpenHistorico={() => setHistoricoModalOpen(true)}
+        />
+      )}
 
       {/* Main Content Area */}
       <main
