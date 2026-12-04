@@ -42,6 +42,9 @@ DB_CONFIG = {
     'cursorclass': DictCursor,
     'autocommit': True,
 }
+if os.getenv('MYSQL_SSL', '').lower() in ('1', 'true', 'yes'):
+    ca_path = '/etc/ssl/certs/ca-certificates.crt'
+    DB_CONFIG['ssl'] = {'ca': ca_path} if os.path.exists(ca_path) else {'ssl': {}}
 
 def get_db_connection():
     """Retorna una conexion activa a MySQL con DictCursor."""
@@ -1693,7 +1696,7 @@ def serve_frontend(path):
     })
 
 if __name__ == '__main__':
-    port = int(os.getenv('PORT') or os.getenv('FLASK_PORT', 5000))
+    port = int(os.getenv('FLASK_PORT') or os.getenv('PORT', 5000))
     print(f"============================================================")
     print(f"  ECOCOMMUNITY - SERVIDOR PYTHON / FLASK / MYSQL")
     print(f"  Puerto: {port} | Base de datos: {DB_CONFIG['database']}")
