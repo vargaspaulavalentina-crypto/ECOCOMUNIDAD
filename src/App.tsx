@@ -323,7 +323,14 @@ export default function App() {
                   co2Total: walletData?.estadisticas_impacto.co2_ahorrado_kg ?? 2.08,
                 }}
               />
-              <div className="w-full h-24 sm:h-32 bg-gradient-to-b from-[#06130c] via-[#1f4d35]/55 to-[#e5f1e3]" />
+              <div
+                className="w-full h-32 sm:h-44 -mt-1"
+                style={{
+                  backgroundColor: '#e5f1e3',
+                  backgroundImage:
+                    'radial-gradient(ellipse 95% 100% at 50% 0%, #06130c 0%, #0c2618 35%, rgba(25, 84, 54, 0.52) 65%, rgba(229, 241, 227, 0) 100%)',
+                }}
+              />
               <div className="w-full bg-gradient-to-b from-[#e5f1e3] via-[#eef6ec] to-[#f4f9f2] text-[#14261c]">
                 <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
                   <DashboardView
