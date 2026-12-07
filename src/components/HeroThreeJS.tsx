@@ -484,22 +484,6 @@ export const HeroThreeJS: React.FC<HeroThreeJSProps> = ({
         backgroundSize: '28px 28px, 56px 56px, 56px 56px, 100% 100%',
       }}
     >
-      {/* Marco superior sutil tipo ventana de plataforma corporativa futurista */}
-      <div className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-3 border-b border-white/[0.07] bg-black/40 backdrop-blur-md">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="ml-2 text-[11px] font-mono text-white/45 tracking-wider">
-            ecocommunity://earth-telemetry-v4.2
-          </span>
-        </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400/80">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-          <span>TELEMETRÍA SATELITAL ACTIVA</span>
-        </div>
-      </div>
-
       {/* CONTENEDOR PRINCIPAL DE DOS COLUMNAS ADAPTADO A TODA LA PANTALLA */}
       <div className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center px-6 sm:px-12 lg:px-16 py-10 gap-8">
         {/* ═══════════════════════════════════════════════════════════════════
